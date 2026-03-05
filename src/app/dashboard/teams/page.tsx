@@ -56,7 +56,7 @@ export default async function TeamsPage() {
       .single(),
   ]);
 
-  const teams = (teamsRes.data ?? []) as Team[];
+  const teams = (teamsRes.data ?? []) as unknown as Team[];
   const activeCycle = cycleRes.data;
 
   let objectivesInCycle: ObjectiveWithProgress[] = [];
@@ -65,7 +65,7 @@ export default async function TeamsPage() {
       .from("objectives")
       .select("id, title, status, team_id, key_results(target_value, current_value)")
       .eq("cycle_id", activeCycle.id);
-    objectivesInCycle = (data ?? []) as ObjectiveWithProgress[];
+    objectivesInCycle = (data ?? []) as unknown as ObjectiveWithProgress[];
   }
 
   const byTeam = new Map<string, TeamStats>();

@@ -1,6 +1,7 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { ObjectivesView } from "./ObjectivesView";
 import type { ObjectiveWithRelations } from "./ObjectivesView";
+import type { Team } from "@/types/database";
 
 /**
  * Objectives list page: fetches objectives with team and cycle names and key result
@@ -26,8 +27,8 @@ export default async function ObjectivesPage() {
       .single(),
   ]);
 
-  const objectives = (objectivesRes.data ?? []) as ObjectiveWithRelations[];
-  const teams = teamsRes.data ?? [];
+  const objectives = (objectivesRes.data ?? []) as unknown as ObjectiveWithRelations[];
+  const teams = (teamsRes.data ?? []) as unknown as Team[];
   const activeCycle = cycleRes.data;
 
   if (objectivesRes.error) {
